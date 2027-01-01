@@ -3978,8 +3978,7 @@ O jogo segue a estética retrô dos títulos de 8 e 16 bits. A personagem aparec
     var i = PRISTINE.indexOf(open), j = PRISTINE.indexOf(close);
     if (i < 0 || j < 0 || j < i) throw new Error('estrutura');
     var body = PRISTINE.slice(0, i + open.length) + '\n' + c.innerHTML + '\n' + PRISTINE.slice(j);
-    return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>' + RESET + '</style></head><body>' + body + '<p style="text-align:center;font-size:11px;color:#72777d;margin:24px 16px">A Maiselpédia é um projeto de ficção: Alina Maisel e os acontecimentos, matérias e citações descritos aqui são inventados.</p>
-</body></html>';
+    return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>' + RESET + '</style></head><body>' + body + '</body></html>';
   }
   function save() {
     if (!artifactNs || btnSave.disabled) return;
@@ -4035,4 +4034,5 @@ O jogo segue a estética retrô dos títulos de 8 e 16 bits. A personagem aparec
   btnSave.addEventListener('click', saveWhenReady);
   window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 })();
-</script></body></html>
+</script><p style="text-align:center;font-size:11px;color:#72777d;margin:24px 16px">A Maiselpédia é um projeto de ficção: Alina Maisel e os acontecimentos, matérias e citações descritos aqui são inventados.</p>
+</body></html>
