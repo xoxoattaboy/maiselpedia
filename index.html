@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><style>#tab-edit,#editbar{display:none!important}</style></head><body>
 <title>Alina Maisel</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style id="pg-style">
@@ -4013,7 +4013,7 @@ O jogo segue a estética retrô dos títulos de 8 e 16 bits. A personagem aparec
     });
   }
   var nsReady = bridge().then(function (c) {
-    if (!c) return;
+    if (!c) { tabEdit.hidden = true; return; } // fora do Claude (ex.: maiselpedia.wiki) não há como publicar: esconde o botão Editar
     return Promise.all([
       c.use('artifact').then(function (a) { artifactNs = a; }).catch(function () {}),
       c.use('assets').then(function (x) { assetsNs = x; }).catch(function () {}),
